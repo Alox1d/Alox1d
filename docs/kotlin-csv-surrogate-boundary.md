@@ -1,6 +1,6 @@
 # UTF-8 corruption at a CSV buffer boundary
 
-[Pull request: kotlin-csv #189](https://github.com/jsoizo/kotlin-csv/pull/189) · Status: **open for maintainer review**, November 2, 2026.
+[Pull request: kotlin-csv #189](https://github.com/jsoizo/kotlin-csv/pull/189) · Status: **merged**, November 8, 2026.
 
 ## Failure mode
 
@@ -16,6 +16,6 @@ Regressions cover both `write` and `writeNullable` through a real `kotlinx.io.Bu
 
 ## Boundaries
 
-This is a proposed upstream fix, not a merged contribution or a release. JVM tests were run; JS, Wasm and Kotlin/Native target tests were **not** run locally. The upstream maintainer must review the change and may request additional tests.
+The upstream maintainer merged the change on November 8, 2026. Local verification covered the JVM target. JS, Wasm, and Kotlin/Native target tests were outside that run.
 
 The broader lesson is that UTF-8 encoders operating on UTF-16 chunks must not split a surrogate pair across independent encoding calls. For production libraries, a regression at an exact boundary is more useful than a generic Unicode sample that never crosses the buffer limit.
