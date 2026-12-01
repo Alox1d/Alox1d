@@ -11,7 +11,7 @@ DateParser Kotlin is my maintained Kotlin Multiplatform adaptation of Alexey Ora
 ## Engineering decisions
 
 - Keep parsing in shared Kotlin code; do not require Android Context or network access.
-- Accept an explicit reference instant, timezone and date-order setting so behavior does not depend on device defaults.
+- Accept an explicit reference instant, timezone and date order. Conversions for named zones use the rules available to the runtime.
 - Return structured matches, rather than silently creating reminders or claiming complete natural-language coverage.
 - Treat invalid and ambiguous input conservatively. [PR #16](https://github.com/Alox1d/dateparser-kotlin/pull/16) tightened short slash-year parsing; [PR #17](https://github.com/Alox1d/dateparser-kotlin/pull/17) rejects malformed explicit clock expressions after date cues.
 - Separate the parser from UI and scheduler ownership. The [Android demo](https://alox1d.github.io/dateparser-kotlin/en/kmp-reminder-demo/) includes an editable confirmation step.
@@ -22,7 +22,9 @@ The project's [CI workflow](https://github.com/Alox1d/dateparser-kotlin/actions/
 
 For the [November 2, 2026 main-branch run](https://github.com/Alox1d/dateparser-kotlin/actions/runs/41423133298), JVM and Android checks passed immediately. The first macOS job was cancelled before execution because GitHub could not allocate a hosted runner; rerunning failed jobs produced a complete green result, including the Apple job. This distinguishes infrastructure scheduling from a code/test failure.
 
-The published [0.1.3 release](https://github.com/Alox1d/dateparser-kotlin/releases/tag/v0.1.3) and [external sample PR](https://github.com/kotlin-telegram-bot/kotlin-telegram-bot/pull/375) are separate evidence: the first is a released library; the second is a proposed, **not yet merged**, reminder-bot integration.
+For 0.1.4, I checked the metadata and checksums of all five public Maven variants. A standalone client compiled and ran on Java 8. Three instrumentation tests ran against the published AAR on an Android 8 (API 26) emulator. A separate iOS consumer compiled for arm64 and linked its simulator tests against the public artifacts. [Release 0.1.4](https://github.com/Alox1d/dateparser-kotlin/releases/tag/v0.1.4) · [Maven Central 0.1.4](https://central.sonatype.com/artifact/io.github.alox1d/dateparser-kotlin/0.1.4)
+
+The reminder-bot integration is an open upstream PR. [Sample PR #375](https://github.com/kotlin-telegram-bot/kotlin-telegram-bot/pull/375)
 
 ## Limits and lessons
 
