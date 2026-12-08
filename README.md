@@ -30,7 +30,7 @@ Open to conversations about **senior Android / Kotlin Multiplatform roles**, esp
 
 *Offline natural-language date and time parsing for Kotlin Multiplatform.*
 
-English and Russian · Android, JVM and iOS.
+English and Russian · Android API 26+, JVM and iOS arm64.
 
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.alox1d/dateparser-kotlin?strategy=releaseProperty&style=for-the-badge&label=Maven%20Central&color=7928CA)](https://central.sonatype.com/artifact/io.github.alox1d/dateparser-kotlin)
 [![CI main](https://img.shields.io/github/actions/workflow/status/Alox1d/dateparser-kotlin/ci.yml?branch=main&event=push&style=for-the-badge&label=CI%20main&color=7928CA)](https://github.com/Alox1d/dateparser-kotlin/actions/workflows/ci.yml?query=branch%3Amain%20event%3Apush)
@@ -46,11 +46,11 @@ Featured in [Kotlin Weekly #535](https://mailchi.mp/kotlinweekly/kotlin-weekly-5
   <a href="https://github.com/Alox1d/dateparser-kotlin"><img src="assets/dateparser-reminder-demo.gif" width="440" alt="DateParser Kotlin Android demo: type a phrase, review the extracted title and time, then confirm the reminder." /></a>
 </p>
 
-Use it in `commonMain` with a reference instant, an explicit timezone and US/European date order. The runnable KMP consumer and Android Compose demo show how to review and edit the result before saving. No API keys or network calls.
+Use it in `commonMain` with a reference instant, an explicit timezone and US/European date order. The runnable KMP consumer and Android Compose demo show how to review and edit the result before saving. No API keys or network calls. The [proposed Telegram bot sample](https://github.com/kotlin-telegram-bot/kotlin-telegram-bot/pull/375) shows the same preview and confirmation flow on JVM.
 
 ### Engineering case studies
 
-- [**DateParser Kotlin: cross-platform parsing and CI**](docs/dateparser-cross-platform.md) - offline date parsing, explicit time semantics, Maven publishing and independent JVM/Android/iOS checks.
+- [**DateParser Kotlin: cross-platform parsing and CI**](docs/dateparser-cross-platform.md) - the 1.x public contract, signed Maven artifacts and independent JVM, Android and iOS checks.
 - [**Kotlin CSV: UTF-8 corruption at a buffer boundary**](docs/kotlin-csv-surrogate-boundary.md) - a minimal surrogate-pair regression, focused fix and test coverage.
 - [**Telegram callback handling**](docs/kotlin-telegram-bot-callbacks.md) - API compatibility and dispatch regressions for game callbacks.
 
