@@ -27,6 +27,8 @@ The earlier [0.1.4 release](https://github.com/Alox1d/dateparser-kotlin/releases
 
 The [proposed Telegram reminder sample](https://github.com/kotlin-telegram-bot/kotlin-telegram-bot/pull/375) shows how a JVM bot can preview a parsed reminder and schedule the saved instant only after confirmation. The upstream PR is open.
 
+In WordNote, I connected the published DateParser 1.0.0 Android artifact to the existing reminder editor in an opt-in Android 8+ build. In airplane mode on API 26, the title action filled the editable title, date and time from one line of text. Both build configurations passed their unit tests and lint. [WordNote integration draft](https://github.com/Alox1d/wordnote/pull/3)
+
 ## Limits and lessons
 
 A parser can return a plausible date without understanding every instruction around it. Real applications should preserve the original text, display the resolved timezone and calendar time, and require confirmation for consequential actions. A successful parser test does not establish successful reminder delivery or alarm behavior on a physical device.
