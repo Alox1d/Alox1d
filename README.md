@@ -9,7 +9,7 @@
 
 I’m **Alexander Baranov**, an Android developer. I work on [installment payments](https://ab-apps.ru/case-wb.html) at **Wildberries**. Previously at [VK ID](https://ab-apps.ru/case-vk.html), I helped fix cross-app sign-in when two apps expected different data formats.
 
-I’m open to **Senior Android** and **Kotlin Multiplatform (KMP)** roles, especially in fintech, developer tools and platform engineering.
+Building something interesting with **Android** or **Kotlin Multiplatform (KMP)**? I’d love to hear about it.
 
 <p align="center">
   <a href="https://ab-apps.ru/"><b>Portfolio (RU) ↗</b></a>
