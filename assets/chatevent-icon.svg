@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <title>Chatevent - мастер знака V2</title>
+  <desc>Календарь-пузырь. Галочка - прозрачный вырез; общая геометрия для Compose и Android launcher.</desc>
+  <rect width="108" height="108" fill="#4E5AE8" /><path d="M40 27V37M67 27V37" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M39 33H69C76 33 80 38 80 45V64C80 72 75 77 68 77H47L35 84L37 77C30 76 27 71 27 64V45C27 37 31 33 39 33Z M37.52513 56.47487 L47.52513 66.47487 A3.5 3.5 0 0 0 52.54083 66.40711 L70.54083 47.40711 A3.5 3.5 0 0 0 65.45917 42.59289 L49.93221 58.98246 L42.47487 51.52513 A3.5 3.5 0 0 0 37.52513 56.47487 Z" />
+</svg>

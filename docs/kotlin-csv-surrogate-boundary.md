@@ -1,21 +1,30 @@
-# UTF-8 corruption at a CSV buffer boundary
+# When one emoji crosses a CSV buffer boundary
 
-[Pull request: kotlin-csv #189](https://github.com/jsoizo/kotlin-csv/pull/189) · Status: **open for maintainer review**, November 2, 2026.
+[kotlin-csv #189](https://github.com/jsoizo/kotlin-csv/pull/189) merged on November 8, 2026. The fix shipped in [2.1.0](https://github.com/jsoizo/kotlin-csv/releases/tag/2.1.0).
 
-## Failure mode
+## Why 8,191 letters?
 
-The CSV writer flushes after a buffer of 8,192 UTF-16 code units. Supplementary Unicode characters are represented as a high/low surrogate pair. If the high surrogate lands in the final slot, encoding each buffer separately loses the pair and can corrupt the output.
+The writer buffered 8,192 UTF-16 code units before encoding a chunk as UTF-8. Each `a` takes one slot. The next character, 😀, takes two. With 8,191 letters already in the buffer, only the first half of the emoji fits.
 
-A reproducing input is a field whose last units are `"a".repeat(8191) + "\uD83D\uDE00"`: the emoji straddles the flush boundary even though the input itself is valid.
+```kotlin
+val field = "a".repeat(8191) + "\uD83D\uDE00" + "tail"
+val sink = Buffer()
+CsvWriter().write(listOf(listOf(field)), sink)
+sink.readString() shouldBe "$field\r\n"
+```
 
-## Fix and test
+With the old implementation, the writer encoded each half separately and corrupted the field. The [patch](https://github.com/jsoizo/kotlin-csv/pull/189/files) holds back a trailing high surrogate, flushes the rest of the buffer, then writes that surrogate at the start of the next chunk. The buffer stays bounded.
 
-The [focused patch](https://github.com/jsoizo/kotlin-csv/pull/189/files) keeps a trailing high surrogate when flushing and joins it to the next chunk. It retains a bounded buffer and preserves the rest of the writer's behavior.
+## The second test starts one character earlier
 
-Regressions cover both `write` and `writeNullable` through a real `kotlinx.io.Buffer`. These tests first failed on the unchanged implementation. After the change, `./gradlew jvmTest` completed with **258 passing tests**, no failures or skips, in the author's local verification environment.
+For `writeNullable`, the first field is null. The comma before the next field already takes one slot, so the input needs only 8,190 letters to hit the same boundary. Both tests compare the decoded output of a real `kotlinx.io.Buffer` with the expected row, including its line ending.
 
-## Boundaries
+Both tests failed before the patch. My local `./gradlew jvmTest` run after the change passed all 258 tests. That run covered the JVM target only.
 
-This is a proposed upstream fix, not a merged contribution or a release. JVM tests were run; JS, Wasm and Kotlin/Native target tests were **not** run locally. The upstream maintainer must review the change and may request additional tests.
+## What happens at the end of a stream?
 
-The broader lesson is that UTF-8 encoders operating on UTF-16 chunks must not split a surrogate pair across independent encoding calls. For production libraries, a regression at an exact boundary is more useful than a generic Unicode sample that never crosses the buffer limit.
+In [#211](https://github.com/jsoizo/kotlin-csv/pull/211), the last character of a CSV could change the way a reader decoded text written **after** it. With ISO-2022-JP, ending a row in Japanese without a line terminator could leave the encoder in the wrong state for subsequent ASCII.
+
+I wrapped the output stream so that closing the writer leaves the caller’s stream open. This lets the encoder finish while the caller can still write more bytes. The fix merged on December 17, 2026 and shipped in [2.1.1](https://github.com/jsoizo/kotlin-csv/releases/tag/2.1.1).
+
+[Upstream contributions](upstream-contributions.md) · [Back to the profile](../README.md)
