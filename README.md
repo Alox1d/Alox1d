@@ -7,9 +7,11 @@
   </a>
 </p>
 
-I’m **Alexander Baranov**, an Android developer. I work on [installment payments](https://ab-apps.ru/case-wb.html) at **Wildberries**. Previously at [VK ID](https://ab-apps.ru/case-vk.html), I helped fix cross-app sign-in when two apps expected different data formats.
+I’m **Alexander Baranov**, an Android engineer working on [installment payments](https://ab-apps.ru/case-wb.html) at **Wildberries**. Previously at [VK ID](https://ab-apps.ru/case-vk.html), I helped fix cross-app sign-in when two apps expected different data formats.
 
-Building something interesting with **Android** or **Kotlin Multiplatform (KMP)**? I’d love to hear about it.
+On my own projects, I use **AI** to review code and spot edge cases worth testing.
+
+Building something interesting on mobile, especially on **Android** or **Kotlin Multiplatform (KMP)**? I’d love to hear about it.
 
 <p align="center">
   <a href="https://ab-apps.ru/"><b>Portfolio (RU) ↗</b></a>
@@ -57,7 +59,7 @@ I’m building a commercial planner with Jetpack Compose, Room and Glance. Write
 
 ### <a href="https://github.com/Alox1d/wordnote"><img src="assets/wordnote-icon.png" width="28" height="28" align="center" alt="">  WordNote ↗</a>
 
-An Android notebook that turns speech and photos into editable notes. For reminders, I ported [Alexey Orazov’s date-parser](https://github.com/alordash/date-parser) to Kotlin. I won the [Huawei Cup 2020 APP student category](https://www.huawei.ru/news/obyavleny-luchshie-razrabotchiki-mobilnykh-prilozheniy-v-ramkakh-sorevnovaniya-huawei-cup-2020/) with this graduation project. [Watch the demo](https://www.youtube.com/watch?v=rDJz7HMdjpE)
+WordNote uses Huawei ML Kit to turn speech and text in photos into editable notes. For reminders, I ported [Alexey Orazov’s date-parser](https://github.com/alordash/date-parser) to Kotlin. I won the [Huawei Cup 2020 APP student category](https://www.huawei.ru/news/obyavleny-luchshie-razrabotchiki-mobilnykh-prilozheniy-v-ramkakh-sorevnovaniya-huawei-cup-2020/) with this graduation project. [Watch the demo](https://www.youtube.com/watch?v=rDJz7HMdjpE)
 
 ## Writing and speaking
 
